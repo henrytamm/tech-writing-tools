@@ -14,7 +14,7 @@ An AI agent that monitors a Slack channel for documentation requests on a daily 
 
 ### [Doc Request Skill](./doc-request-skill/)
 
-A Claude Code slash command that lets anyone submit documentation requests through natural language. It classifies complexity (typo fix vs. new feature), only asks for what's actually needed, and creates the work item + Slack post in one step.
+An AI-powered slash command that lets anyone submit documentation requests through natural language. It classifies complexity (typo fix vs. new feature), only asks for what's actually needed, and creates the work item + Slack post in one step.
 
 **Impact:** Reduced request submission from a 15-field form to a single sentence. Incomplete requests are caught immediately instead of discovered days later.
 
@@ -26,7 +26,7 @@ A shell script that automates Perforce changelist creation for documentation wor
 
 ### [Release Note Drafter](./release-note-drafter/)
 
-Two Claude Code skills that automate release note creation end-to-end:
+Two AI-powered skills that automate release note creation end-to-end:
 - **`/rn-drafter`** — Full scaffolding: creates DITA XML topic, updates ditamap, reltable, and parent topic, creates a version control changelist. One command produces 4 file edits.
 - **`/rn-short-desc`** — Content drafting assistant: generates 3 options for the short description following strict style guidelines, then drafts the Where/When/How body.
 
@@ -34,7 +34,7 @@ Two Claude Code skills that automate release note creation end-to-end:
 
 ### [MCP Auth Utilities](./mcp-auth-utilities/)
 
-Claude Code slash commands for managing MCP (Model Context Protocol) server authentication and profiles:
+Slash commands for managing MCP (Model Context Protocol) server authentication and profiles:
 - Browser-based OAuth flow
 - Device Code Flow for headless/SSH environments
 - Profile switching for multi-workflow setups
@@ -56,14 +56,14 @@ A Python script that generates a clean, single-page resume PDF from structured d
 
 - **Shell scripts** for version control automation (Perforce)
 - **Python** (ReportLab) for PDF generation
-- **YAML + AI prompts** for agent-based automation (Claude Code / MCP)
+- **YAML + AI prompts** for agent-based automation (MCP-compatible AI tooling)
 - **Slack + work item tracker integrations** via MCP (Model Context Protocol)
 
 ## Setup
 
 Each tool has its own README with setup instructions. Most require:
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) for the AI-powered tools
+- An MCP-compatible AI coding tool for the AI-powered skills
 - Python 3.9+ for the PDF generator
 - Perforce CLI (`p4`) for the changelist tool
 - MCP integrations for Slack and your work item tracker

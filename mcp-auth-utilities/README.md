@@ -1,6 +1,6 @@
 # MCP Auth Utilities
 
-Claude Code slash commands for managing MCP (Model Context Protocol) server authentication and profiles.
+AI coding tool slash commands for managing MCP (Model Context Protocol) server authentication and profiles.
 
 ## What's Included
 
@@ -19,16 +19,16 @@ The profile switcher is useful when you have multiple MCP configurations — e.g
 ## Setup
 
 ```bash
-# Copy to your Claude Code commands directory
-cp mcp-auth.md ~/.claude/commands/mcp-auth.md
-cp mcp-device-auth.md ~/.claude/commands/mcp-device-auth.md
-cp mcp-profile-switcher.md ~/.claude/commands/mcp-profile.md
+# Copy to your AI coding tool commands directory
+cp mcp-auth.md ~/.ai-tools/commands/mcp-auth.md
+cp mcp-device-auth.md ~/.ai-tools/commands/mcp-device-auth.md
+cp mcp-profile-switcher.md ~/.ai-tools/commands/mcp-profile.md
 ```
 
 Then customize the paths in each file:
 - Update `MCP_BIN` path pattern to match your MCP server installation
 - Update `PROFILES_FILE` path for the profile switcher
-- Update `CLAUDE_CONFIG` if your Claude config is in a non-standard location
+- Update `AI_TOOL_CONFIG` if your config file is in a non-standard location
 
 ## Usage
 

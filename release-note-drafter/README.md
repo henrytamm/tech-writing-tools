@@ -1,6 +1,6 @@
 # Release Note Drafter
 
-Two AI-powered Claude Code skills that automate the end-to-end release note workflow:
+Two AI-powered AI-powered skills that automate the end-to-end release note workflow:
 
 1. **`rn-drafter.md`** — Full scaffolding: creates the DITA XML topic, updates the ditamap, reltable, and parent topic, then creates a version control changelist. Takes a feature description and produces publish-ready files.
 
@@ -48,9 +48,9 @@ The skill:
 ## Setup
 
 ```bash
-# Copy skills to your Claude Code commands directory
-cp rn-drafter.md ~/.claude/commands/rn-drafter.md
-cp rn-short-desc.md ~/.claude/commands/rn-short-desc.md
+# Copy skills to your AI-powered commands directory
+cp rn-drafter.md ~/.ai-tools/commands/rn-drafter.md
+cp rn-short-desc.md ~/.ai-tools/commands/rn-short-desc.md
 ```
 
 Then customize the `Configuration` section in `rn-drafter.md`:

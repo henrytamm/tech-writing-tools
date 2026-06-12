@@ -31,7 +31,7 @@ This agent runs daily and:
 
 ### Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) or compatible AI agent runner
+- An MCP-compatible AI coding tool (or any agent runner that supports YAML agent configs)
 - Slack MCP integration (for reading/posting messages)
 - Work item tracker MCP integration (Jira, Linear, GUS, etc.)
 
@@ -48,10 +48,10 @@ Edit `intake-processor.yaml` and customize:
 
 ```bash
 # One-time run
-claude-code --agent intake-processor.yaml
+ai-agent --agent intake-processor.yaml
 
 # Scheduled (cron — runs daily at 9am)
-0 9 * * * claude-code --agent intake-processor.yaml
+0 9 * * * ai-agent --agent intake-processor.yaml
 ```
 
 ## Customization

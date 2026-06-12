@@ -35,4 +35,4 @@ The authentication process will:
 3. Store the authentication token securely in your system keyring
 4. Configure the MCP server to use the authenticated session
 
-After authentication, you may need to restart Claude Code for the changes to take effect.
+After authentication, you may need to restart your AI coding tool for the changes to take effect.

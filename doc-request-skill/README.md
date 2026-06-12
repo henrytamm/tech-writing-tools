@@ -10,7 +10,7 @@ Documentation intake forms are either:
 
 ## The Solution
 
-A `/request-doc` command (Claude Code skill) that:
+A `/request-doc` command (AI coding tool skill) that:
 1. Accepts whatever the stakeholder types — from "fix the typo on the auth page" to a full feature brief
 2. **Classifies complexity automatically** (Small / Medium / Large / Limits)
 3. **Only asks for what's missing** based on that complexity (max 3 questions)
@@ -47,14 +47,14 @@ User confirms -> work item created, Slack post made, writer notified
 
 ## Setup
 
-### As a Claude Code Skill
+### As a AI coding tool Skill
 
 ```bash
-# Copy to your Claude Code commands directory
-cp request-doc.md ~/.claude/commands/request-doc.md
+# Copy to your AI coding tool commands directory
+cp request-doc.md ~/.ai-tools/commands/request-doc.md
 
 # Use it
-# In Claude Code, type: /request-doc [your request]
+# In AI coding tool, type: /request-doc [your request]
 ```
 
 ### Customization

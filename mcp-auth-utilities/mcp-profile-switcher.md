@@ -11,8 +11,8 @@ I'll help you manage your MCP server profiles.
 # Configuration
 # CUSTOMIZE: Path to your profiles configuration file
 PROFILES_FILE="$HOME/.mcp-server/profiles.json"
-# CUSTOMIZE: Path to your Claude Code configuration file
-CLAUDE_CONFIG="$HOME/.claude.json"
+# CUSTOMIZE: Path to your your AI coding tool configuration file
+AI_TOOL_CONFIG="$HOME/.ai-tool-config.json"
 # CUSTOMIZE: The key name for your MCP server in the config
 MCP_SERVER_KEY="mcp-server"
 # CUSTOMIZE: The environment variable that controls the active profile
@@ -37,7 +37,7 @@ if [ "$COMMAND" = "list" ]; then
 fi
 
 if [ "$COMMAND" = "current" ]; then
-    CURRENT_PROFILE=$(grep -A 5 "\"$MCP_SERVER_KEY\"" "$CLAUDE_CONFIG" | grep "\"$PROFILE_ENV_VAR\"" | sed 's/.*"'"$PROFILE_ENV_VAR"'": *"\([^"]*\)".*/\1/' 2>/dev/null)
+    CURRENT_PROFILE=$(grep -A 5 "\"$MCP_SERVER_KEY\"" "$AI_TOOL_CONFIG" | grep "\"$PROFILE_ENV_VAR\"" | sed 's/.*"'"$PROFILE_ENV_VAR"'": *"\([^"]*\)".*/\1/' 2>/dev/null)
     if [ -n "$CURRENT_PROFILE" ]; then
         echo "Active Profile: $CURRENT_PROFILE"
         CURRENT_DESC=$(grep -A 3 '"name": *"'"$CURRENT_PROFILE"'"' "$PROFILES_FILE" | grep '"description"' | sed 's/.*"description": *"\([^"]*\)".*/\1/' 2>/dev/null)
@@ -68,19 +68,19 @@ if ! echo "$VALID_PROFILES" | grep -q "^$PROFILE$"; then
 fi
 
 # Create backup and update config
-cp "$CLAUDE_CONFIG" "$CLAUDE_CONFIG.backup"
+cp "$AI_TOOL_CONFIG" "$AI_TOOL_CONFIG.backup"
 
-sed -i.tmp 's/"'"$PROFILE_ENV_VAR"'": *"[^"]*"/"'"$PROFILE_ENV_VAR"'": "'"$PROFILE"'"/' "$CLAUDE_CONFIG"
+sed -i.tmp 's/"'"$PROFILE_ENV_VAR"'": *"[^"]*"/"'"$PROFILE_ENV_VAR"'": "'"$PROFILE"'"/' "$AI_TOOL_CONFIG"
 
-if grep -q "\"$PROFILE_ENV_VAR\": *\"$PROFILE\"" "$CLAUDE_CONFIG"; then
+if grep -q "\"$PROFILE_ENV_VAR\": *\"$PROFILE\"" "$AI_TOOL_CONFIG"; then
     echo "Profile switched to: $PROFILE"
-    rm -f "$CLAUDE_CONFIG.tmp" "$CLAUDE_CONFIG.backup"
+    rm -f "$AI_TOOL_CONFIG.tmp" "$AI_TOOL_CONFIG.backup"
     echo ""
-    echo "Restart Claude Code to activate the new profile."
+    echo "Restart your AI coding tool to activate the new profile."
 else
     echo "Failed to update profile"
-    mv "$CLAUDE_CONFIG.backup" "$CLAUDE_CONFIG"
-    rm -f "$CLAUDE_CONFIG.tmp"
+    mv "$AI_TOOL_CONFIG.backup" "$AI_TOOL_CONFIG"
+    rm -f "$AI_TOOL_CONFIG.tmp"
     exit 1
 fi
 ```
