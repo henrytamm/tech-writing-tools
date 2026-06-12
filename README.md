@@ -24,6 +24,23 @@ A shell script that automates Perforce changelist creation for documentation wor
 
 **Impact:** Changelist creation went from 5-10 minutes of error-prone typing to a single command.
 
+### [Release Note Drafter](./release-note-drafter/)
+
+Two Claude Code skills that automate release note creation end-to-end:
+- **`/rn-drafter`** — Full scaffolding: creates DITA XML topic, updates ditamap, reltable, and parent topic, creates a version control changelist. One command produces 4 file edits.
+- **`/rn-short-desc`** — Content drafting assistant: generates 3 options for the short description following strict style guidelines, then drafts the Where/When/How body.
+
+**Impact:** Release note creation went from 30-45 minutes of manual file editing to ~2 minutes of answering prompts.
+
+### [MCP Auth Utilities](./mcp-auth-utilities/)
+
+Claude Code slash commands for managing MCP (Model Context Protocol) server authentication and profiles:
+- Browser-based OAuth flow
+- Device Code Flow for headless/SSH environments
+- Profile switching for multi-workflow setups
+
+**Impact:** Auth management becomes a one-liner instead of hunting for binaries and environment variables.
+
 ### [Resume PDF Generator](./resume-pdf-generator/)
 
 A Python script that generates a clean, single-page resume PDF from structured data. No LaTeX, no Word — version-controlled and reproducible.
